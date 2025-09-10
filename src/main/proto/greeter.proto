@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package dev.uday.grpc_demo.proto;
+
+option java_package = "dev.uday.grpc_demo.proto";
+option java_multiple_files = true;
+
+service Greeter {
+  rpc SayHello (HelloRequest) returns (HelloReply);
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  // Example JSON response:
+  // {
+  //    "message": "Hello " + request.getName(),
+  //    "randomNumber": 42,
+  //    "nested": {
+  //        "id": 1,
+  //        "info": "This is a nested message"
+  //    }
+  //    "array": [1, 2, 3, 4, 5]
+  // }
+  string message = 1;
+  int32 randomNumber = 2;
+  NestedMessage nested = 3;
+  repeated string array = 4;
+}
+message NestedMessage {
+  int32 id = 1;
+  string info = 2;
+}
+
